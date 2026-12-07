@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<body>
+    <main>
+        <h1>Student Registration Form</h1>
+        <form id="registration-form">
+            <label for="student-name">Student Name:</label>
+            <input type="text" id="student-name" required>
+
+            <label for="student-id">Student ID:</label>
+            <input type="text" id="student-id" required>
+
+            <label for="programme">Programme:</label>
+            <select id="programme" required>
+                <option value="">Select a programme</option>
+                <option value="FIA">FIA</option>
+                <option value="FIC">FIC</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="result" aria-live="polite"></p>
+    </main>
+
+    <script>
+        document.getElementById("registration-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const studentName = document.getElementById("student-name").value.trim();
+            const studentId = document.getElementById("student-id").value.trim();
+            const programme = document.getElementById("programme").value;
+
+            document.getElementById("result").textContent =
+                "Registration submitted for " + studentName +
+                " (Student ID: " + studentId + "), Programme: " + programme + ".";
+        });
+    </script>
+</body>
+</html>
